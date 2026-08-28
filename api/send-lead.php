@@ -34,7 +34,7 @@ if (
 }
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-if (!rate_allow($ip)) {
+if (!rate_allow($ip) || rate_too_soon_success($ip)) {
     http_response_code(429);
     echo json_encode(['ok' => false, 'error' => 'rate']);
     exit;
@@ -52,10 +52,6 @@ $expected = hash_hmac('sha256', $ts, FORM_SALT);
 if ($ts === '' || !hash_equals($expected, $sig) || abs(time() - (int) $ts) > 86400) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'token']);
-    exit;
-}
-if ((time() - (int) $ts) < 2) {
-    echo json_encode(['ok' => true]);
     exit;
 }
 
@@ -113,6 +109,7 @@ if (!$msg['ok']) {
     echo json_encode(['ok' => false, 'error' => 'telegram']);
     exit;
 }
+rate_mark_success($ip);
 
 if ($photos) {
     if (count($photos) === 1) {
@@ -184,17 +181,39 @@ function rate_allow(string $ip): bool
         }
     }
     $hits = array_values(array_filter($data['hits'] ?? [], static fn ($t) => ($now - (int) $t) < 600));
-    if (count($hits) >= 8) {
-        return false;
-    }
-    if (($data['ok_at'] ?? 0) && ($now - (int) $data['ok_at']) < 45) {
+    if (count($hits) >= 20) {
         return false;
     }
     $hits[] = $now;
     $data['hits'] = $hits;
-    $data['ok_at'] = $now;
     file_put_contents($file, json_encode($data), LOCK_EX);
     return true;
+}
+
+function rate_mark_success(string $ip): void
+{
+    $dir = dirname(__DIR__) . '/inc/storage/rate';
+    $file = $dir . '/' . hash('sha256', $ip) . '.json';
+    $data = ['hits' => [], 'ok_at' => time()];
+    if (is_file($file)) {
+        $raw = json_decode((string) file_get_contents($file), true);
+        if (is_array($raw)) {
+            $data = $raw + $data;
+        }
+    }
+    $data['ok_at'] = time();
+    file_put_contents($file, json_encode($data), LOCK_EX);
+}
+
+function rate_too_soon_success(string $ip): bool
+{
+    $file = dirname(__DIR__) . '/inc/storage/rate/' . hash('sha256', $ip) . '.json';
+    if (!is_file($file)) {
+        return false;
+    }
+    $raw = json_decode((string) file_get_contents($file), true);
+    $okAt = (int) ($raw['ok_at'] ?? 0);
+    return $okAt > 0 && (time() - $okAt) < 45;
 }
 
 function collect_photos(): array
