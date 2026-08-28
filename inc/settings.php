@@ -27,7 +27,7 @@ const AREA_SERVED_SHORT = 'Московская область';
  * Для канонических URL на проде можно явно указать, например:
  * https://example.ru
  */
-const SITE_URL = '';
+const SITE_URL = 'https://rascistka-uchastkov.ru';
 
 /** Префикс пути, если сайт лежит не в корне домена (обычно пусто) */
 const SITE_BASE = '';
