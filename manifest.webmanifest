@@ -1,0 +1,14 @@
+{
+  "name": "Расчистка участков",
+  "short_name": "Расчистка МО",
+  "description": "Расчистка участков трактором с мульчером в Московской области",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1C1F24",
+  "theme_color": "#1C1F24",
+  "lang": "ru",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,15 @@
+# Secrets — never commit Telegram credentials
+config.php
+
+# Local / server runtime
+.DS_Store
+Thumbs.db
+*.log
+inc/storage/rate/
+inc/storage/*.log
+php_errors.log
+
+# Editor
+.idea/
+.vscode/
+*.swp
