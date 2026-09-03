@@ -1,46 +1,32 @@
 <?php
 /**
- * Публичные настройки сайта — меняйте здесь телефон, реквизиты и Метрику.
- * Токен Telegram сюда НЕ кладите: он только в /config.php (не в git).
+ * Публичные настройки сайта. Токен Telegram только в /config.php (не в git).
  */
 declare(strict_types=1);
 
-/** Юридическое лицо */
 const LEGAL_NAME = 'ИП Шакиров Леонид Альбертович';
 const LEGAL_INN  = '772607203680';
 
-/** Телефон для шапки, CTA, футера и мобильной панели */
 const PHONE_DISPLAY = '+7 916 265-92-62';
 const PHONE_TEL     = '+79162659262';
 const PHONE_DIGITS  = '79162659262';
 
-/** Короткое имя бренда на сайте (не юрлицо) */
-const BRAND_NAME = 'Расчистка участков';
-const BRAND_SHORT = 'Расчистка МО';
+const BRAND_NAME = 'Чистый Участок';
+const BRAND_SHORT = 'Чистый Участок';
 
-/** Регион работ */
 const AREA_SERVED = 'Москва и Московская область';
-const AREA_SERVED_SHORT = 'Московская область';
+const AREA_SERVED_SHORT = 'Москва и МО';
+const AREA_FOCUS = 'городской округ Домодедово';
 
-/**
- * Базовый URL. Оставьте пустым — сайт сам возьмёт текущий домен.
- * Для канонических URL на проде можно явно указать, например:
- * https://example.ru
- */
 const SITE_URL = 'https://rascistka-uchastkov.ru';
-
-/** Префикс пути, если сайт лежит не в корне домена (обычно пусто) */
 const SITE_BASE = '';
 
-/**
- * Яндекс Метрика. Оставьте пустым, пока нет реального номера счётчика.
- * Когда получите номер — вставьте только цифры, например: 12345678
- */
 const METRIKA_COUNTER_ID = '';
 
-/** Соль подписи формы (не секрет Telegram, можно оставить как есть) */
 const FORM_SALT = 'rascistka-form-v1-shakirov';
 
-/** Ограничения загрузки фото */
+const MIN_ORDER = 15000;
+const MIN_ORDER_TEXT = 'от 15 000 ₽';
+
 const UPLOAD_MAX_FILES = 5;
-const UPLOAD_MAX_BYTES = 8388608; // 8 МБ на файл
+const UPLOAD_MAX_BYTES = 8388608;

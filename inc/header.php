@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /** @var array $page */
 $path = $page['path'] ?? current_path();
-$title = $page['title'] ?? (BRAND_NAME . ' — ' . AREA_SERVED_SHORT);
+$title = $page['title'] ?? (BRAND_NAME . ' — ' . AREA_SERVED);
 $description = $page['description'] ?? '';
 $robots = $page['robots'] ?? 'index,follow';
 $canonical = abs_url($path);
@@ -56,7 +56,6 @@ $ld = $page['ld'] ?? [org_ld()];
     <script>
       (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
       m[i].l=1*new Date();
-      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
       ym(<?= (int) METRIKA_COUNTER_ID ?>, "init", {clickmap:true,accurateTrackBounce:true,webvisor:false});
@@ -75,20 +74,13 @@ $ld = $page['ld'] ?? [org_ld()];
             </span>
         </a>
         <nav class="nav" id="site-nav" aria-label="Основное меню">
-            <div class="nav__drop">
-                <button class="nav__btn" type="button" aria-expanded="false" aria-controls="svc-menu">Услуги</button>
-                <div class="nav__menu" id="svc-menu">
-                    <?php foreach (services_nav() as $item): ?>
-                        <a href="<?= e(url_path($item['url'])) ?>" class="<?= e(nav_active($item['url'])) ?>"><?= e($item['name']) ?></a>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <a href="<?= e(url_path('/locations/')) ?>" class="<?= e(nav_active('/locations/')) ?>">География</a>
-            <a href="<?= e(url_path('/contacts/')) ?>" class="<?= e(nav_active('/contacts/')) ?>">Контакты</a>
+            <?php foreach (main_nav() as $item): ?>
+                <a href="<?= e(nav_href($item)) ?>"<?= ($item['hash'] ?? '') === '' ? ' class="' . e(nav_active($item['url'])) . '"' : '' ?>><?= e($item['name']) ?></a>
+            <?php endforeach; ?>
         </nav>
         <div class="header__cta">
             <a class="header__phone js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
-            <a class="btn btn--primary btn--sm js-cta-calculate" href="#lead-form">Рассчитать стоимость</a>
+            <a class="btn btn--primary btn--sm js-cta-calculate" href="#lead-form">Рассчитать</a>
             <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
                 <span></span>
             </button>

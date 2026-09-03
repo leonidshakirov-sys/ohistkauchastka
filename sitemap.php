@@ -5,21 +5,15 @@ header('Content-Type: application/xml; charset=utf-8');
 
 $urls = [
     ['loc' => abs_url('/'), 'priority' => '1.0', 'changefreq' => 'weekly'],
-    ['loc' => abs_url('/rascistka-uchastkov/'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-    ['loc' => abs_url('/mulchirovanie/'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-    ['loc' => abs_url('/frezerovka/'), 'priority' => '0.8', 'changefreq' => 'weekly'],
-    ['loc' => abs_url('/contacts/'), 'priority' => '0.7', 'changefreq' => 'monthly'],
-    ['loc' => abs_url('/privacy/'), 'priority' => '0.3', 'changefreq' => 'yearly'],
-    ['loc' => abs_url('/consent/'), 'priority' => '0.3', 'changefreq' => 'yearly'],
-    ['loc' => abs_url('/locations/'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+    ['loc' => abs_url('/raschistka-uchastkov/'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+    ['loc' => abs_url('/frezerovka-uchastka/'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+    ['loc' => abs_url('/contacts/'), 'priority' => '0.6', 'changefreq' => 'monthly'],
+    ['loc' => abs_url('/privacy-policy/'), 'priority' => '0.3', 'changefreq' => 'yearly'],
 ];
 
-foreach (cities() as $c) {
-    if (empty($c['indexable'])) {
-        continue;
-    }
+foreach (locals() as $c) {
     $urls[] = [
-        'loc' => abs_url(city_url($c['slug'])),
+        'loc' => abs_url(local_url($c['slug'])),
         'priority' => '0.8',
         'changefreq' => 'monthly',
     ];

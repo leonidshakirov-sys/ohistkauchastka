@@ -54,7 +54,15 @@
     var phone = e.target.closest(".js-phone");
     if (phone) track("phone_click", { href: phone.getAttribute("href") || "" });
     var cta = e.target.closest(".js-cta-calculate");
-    if (cta) track("cta_calculate_click", { href: cta.getAttribute("href") || "" });
+    if (cta) {
+      track("cta_calculate_click", { href: cta.getAttribute("href") || "" });
+      var svc = cta.getAttribute("data-service");
+      if (svc) {
+        qsa(".js-lead-form select[name='service']").forEach(function (sel) {
+          sel.value = svc;
+        });
+      }
+    }
   });
 
   qsa(".js-video").forEach(function (video) {

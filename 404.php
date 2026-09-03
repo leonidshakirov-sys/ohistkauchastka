@@ -4,11 +4,11 @@ http_response_code(404);
 require_once __DIR__ . '/inc/functions.php';
 $page = [
     'path' => current_path(),
-    'title' => 'Страница не найдена — расчистка участков',
-    'description' => 'Страница не найдена. Расчистка участков трактором с мульчером в Московской области.',
+    'title' => 'Страница не найдена | Чистый Участок',
+    'description' => 'Страница не найдена. Расчистка и фрезеровка участков в Москве и Московской области.',
     'robots' => 'noindex,follow',
-    'form_title' => 'Нужна расчистка участка?',
-    'form_lead' => 'Оставьте заявку — свяжемся и рассчитаем работу по фото.',
+    'form_title' => 'Нужен расчёт работ?',
+    'form_lead' => 'Оставьте заявку — посчитаем расчистку или фрезеровку по фото.',
     'ld' => [org_ld()],
 ];
 ob_start();
@@ -17,7 +17,7 @@ ob_start();
     <div class="wrap wrap--text">
         <p class="muted">Ошибка 404</p>
         <h1>Такой страницы нет</h1>
-        <p>Проверьте адрес или перейдите к услугам: <a href="<?= e(url_path('/')) ?>">на главную</a>, <a href="<?= e(url_path('/rascistka-uchastkov/')) ?>">расчистка участков</a>, <a href="<?= e(url_path('/contacts/')) ?>">контакты</a>.</p>
+        <p>Перейдите <a href="<?= e(url_path('/')) ?>">на главную</a>, к <a href="<?= e(url_path('/raschistka-uchastkov/')) ?>">расчистке</a>, <a href="<?= e(url_path('/frezerovka-uchastka/')) ?>">фрезеровке</a> или <a href="<?= e(url_path('/contacts/')) ?>">контактам</a>.</p>
         <div class="btn-row" style="justify-content:center">
             <a class="btn btn--primary" href="<?= e(url_path('/')) ?>">На главную</a>
             <a class="btn btn--dark js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
