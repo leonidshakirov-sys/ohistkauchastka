@@ -36,7 +36,7 @@ ob_start();
             </div>
         </div>
         <div class="hero__photo">
-            <?= picture('tractor-portrait', 'Трактор для механизированной расчистки участков — собственная техника', [400, 600, 800, 1200], '(max-width: 980px) 100vw, 480px', ['lazy' => false, 'priority' => true, 'width' => 800, 'height' => 1020]) ?>
+            <?= picture('hero', 'Трактор с мульчером на расчистке заросшего участка — собственная техника', [640, 960, 1280, 1920], '(max-width: 980px) 100vw, 560px', ['lazy' => false, 'priority' => true, 'width' => 1280, 'height' => 720]) ?>
         </div>
     </div>
 </section>
