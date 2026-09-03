@@ -28,7 +28,7 @@ $services = [
                 <input type="hidden" name="utm_content" value="">
                 <input type="hidden" name="utm_term" value="">
                 <div class="hp" aria-hidden="true">
-                    <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                    <label>Не заполняйте <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label>
                 </div>
                 <div class="grid-2">
                     <label class="field">

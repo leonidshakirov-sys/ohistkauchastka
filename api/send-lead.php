@@ -40,8 +40,8 @@ if (!rate_allow($ip) || rate_too_soon_success($ip)) {
     exit;
 }
 
-$website = trim((string) ($_POST['website'] ?? ''));
-if ($website !== '') {
+$honeypot = trim((string) ($_POST['hp_field'] ?? $_POST['website'] ?? ''));
+if ($honeypot !== '') {
     echo json_encode(['ok' => true]);
     exit;
 }
