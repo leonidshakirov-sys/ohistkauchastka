@@ -66,9 +66,11 @@ ob_start();
     <div class="wrap">
         <h2><?= e(t('home.services_h2')) ?></h2>
         <p class="lead"><?= e(t('home.services_lead')) ?></p>
+        <figure class="duo-photo">
+            <?= picture('services-duo', 'Два компактных трактора на участке: слева расчистка мульчером, справа фрезеровка почвы', [640, 960, 1280, 1672], '(max-width: 980px) 100vw, 1180px', ['width' => 1672, 'height' => 941]) ?>
+        </figure>
         <div class="duo">
             <article class="duo__card">
-                <div class="duo__img"><?= picture('hero', 'Компактный трактор и зелёный мульчер Peruzzo FOX на расчистке высокой травы', [640, 960, 1280], '(max-width: 980px) 100vw, 560px', ['width' => 960, 'height' => 540]) ?></div>
                 <div class="duo__body">
                     <h3><?= e(t('home.clear_h3')) ?></h3>
                     <?= list_html(t_lines('home.clear_list')) ?>
@@ -76,7 +78,6 @@ ob_start();
                 </div>
             </article>
             <article class="duo__card">
-                <div class="duo__img"><?= picture('tractor-portrait', 'Компактный трактор для фрезеровки и обработки почвы на участке', [400, 600, 800, 1200], '(max-width: 980px) 100vw, 560px', ['width' => 800, 'height' => 600]) ?></div>
                 <div class="duo__body">
                     <h3><?= e(t('home.mill_h3')) ?></h3>
                     <?= list_html(t_lines('home.mill_list')) ?>

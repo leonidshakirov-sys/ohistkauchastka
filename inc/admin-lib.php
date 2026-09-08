@@ -181,6 +181,7 @@ function content_defaults(): array
             'mill-before' => '',
             'mill-after' => '',
             'equipment' => '',
+            'services-duo' => '',
             'og' => '',
         ],
     ];
@@ -388,7 +389,7 @@ function admin_photo_preview(string $slot): string
 function photo_slots(): array
 {
     return [
-        'hero' => 'Главное фото (первый экран и карточка расчистки)',
+        'hero' => 'Главное фото (первый экран)',
         'tractor-portrait' => 'Компактный трактор',
         'mulcher-portrait' => 'Мульчер крупным планом',
         'work-side' => 'Работа в поле',
@@ -397,6 +398,7 @@ function photo_slots(): array
         'mill-before' => 'Фрезеровка: до',
         'mill-after' => 'Фрезеровка: после',
         'equipment' => 'Техника / выезд',
+        'services-duo' => 'Блок «Два основных направления»',
         'og' => 'Картинка для соцсетей (OG)',
     ];
 }
