@@ -6,9 +6,9 @@ $title = $page['title'] ?? (BRAND_NAME . ' — ' . AREA_SERVED);
 $description = $page['description'] ?? '';
 $robots = $page['robots'] ?? 'index,follow';
 $canonical = abs_url($path);
-$ogImage = abs_url(asset('images/og.jpg'));
+$ogImage = og_image_url();
 $ogType = $page['og_type'] ?? 'website';
-$bodyClass = $page['body_class'] ?? '';
+$bodyClass = trim('has-admin-bar ' . ($page['body_class'] ?? ''));
 $ld = $page['ld'] ?? [org_ld()];
 ?>
 <!DOCTYPE html>
@@ -43,11 +43,11 @@ $ld = $page['ld'] ?? [org_ld()];
     <link rel="preload" href="<?= e(asset('fonts/manrope-cyrillic-700.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= e(asset('fonts/manrope-cyrillic-400.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
-    <?= jsonld($ld) ?>
+    <?= $ld !== [] ? jsonld($ld) : '' ?>
     <script>
       window.SITE = {
         metrikaId: <?= json_encode(METRIKA_COUNTER_ID) ?>,
-        phone: <?= json_encode(PHONE_TEL) ?>,
+        phone: <?= json_encode(phone_href()) ?>,
         api: <?= json_encode(url_path('/api/send-lead.php')) ?>,
         path: <?= json_encode($path) ?>
       };
@@ -64,6 +64,8 @@ $ld = $page['ld'] ?? [org_ld()];
 </head>
 <body class="<?= e($bodyClass) ?>">
 <a class="skip" href="#main">К содержанию</a>
+<div class="site-top">
+<?php require __DIR__ . '/admin-bar.php'; ?>
 <header class="header" id="top">
     <div class="header__bar">
         <a class="logo" href="<?= e(url_path('/')) ?>">
@@ -79,7 +81,7 @@ $ld = $page['ld'] ?? [org_ld()];
             <?php endforeach; ?>
         </nav>
         <div class="header__cta">
-            <a class="header__phone js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
+            <a class="header__phone js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a>
             <a class="btn btn--primary btn--sm js-cta-calculate" href="#lead-form">Рассчитать</a>
             <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
                 <span></span>
@@ -87,4 +89,5 @@ $ld = $page['ld'] ?? [org_ld()];
         </div>
     </div>
 </header>
+</div>
 <main id="main">

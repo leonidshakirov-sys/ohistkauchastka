@@ -9,7 +9,7 @@ declare(strict_types=1);
                 <p class="footer__brand"><?= e(BRAND_NAME) ?></p>
                 <p><?= e(LEGAL_NAME) ?></p>
                 <p>ИНН <?= e(LEGAL_INN) ?></p>
-                <p><a class="js-phone footer__phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a></p>
+                <p><a class="js-phone footer__phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a></p>
                 <p class="muted">Механизированная расчистка и подготовка участков в Москве и Московской области.</p>
             </div>
             <div>

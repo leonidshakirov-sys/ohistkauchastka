@@ -6,6 +6,7 @@ $origin = origin();
 echo "User-agent: *\n";
 echo "Allow: /\n";
 echo "Disallow: /api/\n";
+echo "Disallow: /admin/\n";
 echo "Disallow: /inc/\n";
 echo "Disallow: /config.php\n";
 echo "Disallow: /config.example.php\n";

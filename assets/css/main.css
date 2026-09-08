@@ -165,7 +165,8 @@ ul.plain { margin: 0 0 1.2em; padding: 0; list-style: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.4rem 0 0; }
 
 .header {
-  position: sticky; top: 0; z-index: 50;
+  position: relative;
+  z-index: 50;
   background: rgba(28,31,36,.96);
   color: #fff;
   backdrop-filter: blur(10px);
@@ -451,4 +452,185 @@ body.form-focus .mobile-bar { display: none; }
 }
 @media (min-width: 721px) {
   body { padding-bottom: 0; }
+}
+
+.site-top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.admin-bar {
+  background: #101216;
+  color: #c5cbd3;
+  font-size: 13px;
+  border-bottom: 1px solid #2a3038;
+}
+.admin-bar.is-on {
+  background: #172412;
+  border-bottom-color: #355326;
+}
+.admin-bar__inner {
+  width: min(var(--wrap), calc(100% - 24px));
+  margin: 0 auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.admin-bar__title {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.admin-bar__ok {
+  color: var(--accent);
+  font-weight: 700;
+}
+.admin-bar a {
+  color: #e8eaee;
+  font-weight: 700;
+  text-decoration: none;
+}
+.admin-bar a:hover { color: var(--accent); }
+.admin-bar__login,
+.admin-bar__out {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.admin-bar__login input,
+.cms__login input,
+.cms__field + input,
+.cms textarea,
+.cms input[type="text"] {
+  font: inherit;
+}
+.admin-bar__login input {
+  height: 32px;
+  width: 118px;
+  border: 1px solid #3a414c;
+  background: #1c1f24;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0 8px;
+}
+.admin-bar__login button,
+.admin-bar__out button {
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.admin-bar__out button {
+  background: transparent;
+  color: #e8eaee;
+  box-shadow: inset 0 0 0 1px #4a5160;
+}
+.admin-bar__sr { position: relative; display: inline-flex; }
+.admin-bar__sr span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.admin-bar__msg {
+  width: min(var(--wrap), calc(100% - 24px));
+  margin: 0 auto;
+  padding: 0 0 8px;
+  font-weight: 700;
+}
+.admin-bar__msg.is-err { color: #f0b4a8; }
+.admin-bar__msg.is-ok { color: var(--accent); }
+.cms { padding: 36px 0 64px; }
+.cms__kicker {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.cms__login {
+  display: grid;
+  gap: 12px;
+  max-width: 360px;
+  margin-top: 20px;
+}
+.cms__login label,
+.cms__field {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin: 0 0 6px;
+}
+.cms__login input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.cms__form { margin: 28px 0 40px; }
+.cms__box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 18px 8px;
+  margin: 0 0 18px;
+  background: var(--bg);
+}
+.cms__box legend {
+  font-weight: 800;
+  padding: 0 8px;
+}
+.cms__field { margin-top: 12px; }
+.cms input[type="text"],
+.cms textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  margin-bottom: 10px;
+}
+.cms textarea { resize: vertical; line-height: 1.45; }
+.cms__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 16px 0 12px;
+}
+.cms__photo {
+  display: grid;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.cms__photo img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+body.is-admin-page .mobile-bar { display: none; }
+body.is-admin-page { padding-bottom: 0; }
+@media (max-width: 720px) {
+  .admin-bar__title { display: none; }
+  .admin-bar__login { margin-left: 0; width: 100%; }
+  .admin-bar__login input { flex: 1; width: auto; min-width: 0; }
 }

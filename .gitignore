@@ -6,8 +6,12 @@ config.php
 Thumbs.db
 *.log
 inc/storage/rate/
+inc/storage/content.json
 inc/storage/*.log
 php_errors.log
+assets/uploads/*
+!assets/uploads/.htaccess
+!assets/uploads/.gitkeep
 
 # Editor
 .idea/

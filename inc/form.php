@@ -66,7 +66,7 @@ $services = [
                     <span>Я согласен с <a href="<?= e(url_path('/privacy-policy/')) ?>">политикой конфиденциальности</a> и обработкой персональных данных.</span>
                 </label>
                 <button class="btn btn--primary btn--lg btn--block" type="submit">Получить расчёт</button>
-                <p class="form-note">Или позвоните: <a class="js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a></p>
+                <p class="form-note">Или позвоните: <a class="js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a></p>
                 <p class="form-status" role="status" aria-live="polite" hidden></p>
             </form>
         </div>

@@ -20,7 +20,7 @@ ob_start();
         <p>Перейдите <a href="<?= e(url_path('/')) ?>">на главную</a>, к <a href="<?= e(url_path('/raschistka-uchastkov/')) ?>">расчистке</a>, <a href="<?= e(url_path('/frezerovka-uchastka/')) ?>">фрезеровке</a> или <a href="<?= e(url_path('/contacts/')) ?>">контактам</a>.</p>
         <div class="btn-row" style="justify-content:center">
             <a class="btn btn--primary" href="<?= e(url_path('/')) ?>">На главную</a>
-            <a class="btn btn--dark js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
+            <a class="btn btn--dark js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a>
         </div>
     </div>
 </section>

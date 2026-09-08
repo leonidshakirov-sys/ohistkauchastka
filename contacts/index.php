@@ -9,7 +9,7 @@ $crumbs = [
 $page = [
     'path' => '/contacts/',
     'title' => 'Контакты — Чистый Участок | расчистка и фрезеровка',
-    'description' => 'Контакты Чистый Участок: ' . PHONE_DISPLAY . '. ' . LEGAL_NAME . ', ИНН ' . LEGAL_INN . '. Расчистка и фрезеровка участков в Москве и МО.',
+    'description' => 'Контакты Чистый Участок: ' . phone_display() . '. ' . LEGAL_NAME . ', ИНН ' . LEGAL_INN . '. Расчистка и фрезеровка участков в Москве и МО.',
     'form_title' => 'Написать нам',
     'form_lead' => 'Оставьте телефон — перезвоним и посчитаем работы по фото.',
     'ld' => [org_ld(), breadcrumbs_ld($crumbs)],
@@ -29,7 +29,7 @@ ob_start();
                 <p class="muted">Чистый Участок</p>
                 <h2><?= e(LEGAL_NAME) ?></h2>
                 <p>ИНН <?= e(LEGAL_INN) ?></p>
-                <p>Телефон: <a class="js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a></p>
+                <p>Телефон: <a class="js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a></p>
                 <p>Регион: <?= e(AREA_SERVED) ?>, основной район — <?= e(AREA_FOCUS) ?>.</p>
                 <p class="muted">Домашний адрес не публикуем. Работаем с выездом на объект, база — район Житнево.</p>
                 <div class="btn-row">

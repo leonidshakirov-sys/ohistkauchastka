@@ -45,20 +45,15 @@ ob_start();
 <section class="hero">
     <div class="wrap hero__grid">
         <div>
-            <p class="hero__brand">Чистый Участок · механизированная расчистка и подготовка участков</p>
-            <h1>Расчистка и фрезеровка участков в Москве и Московской области</h1>
-            <p class="lead">Покос высокой травы, борщевика и бурьяна трактором с мульчером. Фрезеровка и подготовка почвы под газон, огород и благоустройство.</p>
-            <p class="hero__price">Минимальный заказ <?= e(MIN_ORDER_TEXT) ?></p>
-            <ul class="checks">
-                <li>Минимальный заказ от 15 000 ₽</li>
-                <li>Выезд по Москве и Московской области</li>
-                <li>Компактная тракторная техника</li>
-                <li>Расчёт стоимости по фото участка</li>
-            </ul>
+            <p class="hero__brand"><?= e(t('home.brand')) ?></p>
+            <h1><?= e(t('home.h1')) ?></h1>
+            <p class="lead"><?= e(t('home.lead')) ?></p>
+            <p class="hero__price">Минимальный заказ <?= e(min_order_text()) ?></p>
+            <?= list_html(t_lines('home.checks'), 'checks') ?>
             <div class="btn-row">
                 <a class="btn btn--primary btn--lg js-cta-calculate" href="#lead-form" data-service="Расчистка">Рассчитать расчистку</a>
                 <a class="btn btn--orange btn--lg js-cta-calculate" href="#lead-form" data-service="Фрезеровка">Рассчитать фрезеровку</a>
-                <a class="btn btn--ghost btn--lg js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
+                <a class="btn btn--ghost btn--lg js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a>
             </div>
         </div>
         <div class="hero__photo">
@@ -69,48 +64,22 @@ ob_start();
 
 <section class="section" id="uslugi">
     <div class="wrap">
-        <h2>Два основных направления</h2>
-        <p class="lead">Не только покос травы. Работаем как с заросшими участками, так и с подготовкой земли — двумя равноправными услугами.</p>
+        <h2><?= e(t('home.services_h2')) ?></h2>
+        <p class="lead"><?= e(t('home.services_lead')) ?></p>
         <div class="duo">
             <article class="duo__card">
                 <div class="duo__img"><?= picture('hero', 'Компактный трактор и зелёный мульчер Peruzzo FOX на расчистке высокой травы', [640, 960, 1280], '(max-width: 980px) 100vw, 560px', ['width' => 960, 'height' => 540]) ?></div>
                 <div class="duo__body">
-                    <h3>Расчистка участков</h3>
-                    <ul>
-                        <li>покос высокой травы</li>
-                        <li>покос борщевика</li>
-                        <li>покос бурьяна</li>
-                        <li>расчистка заросших участков</li>
-                        <li>измельчение сорной растительности</li>
-                        <li>расчистка заброшенных территорий</li>
-                        <li>мульчирование растительности</li>
-                        <li>расчистка от мелкой поросли и кустарника в пределах возможностей техники</li>
-                        <li>подготовка участка перед строительством</li>
-                        <li>подготовка территории перед благоустройством</li>
-                        <li>покос больших территорий</li>
-                        <li>СНТ, частные участки, коммерческие территории, склады и производство</li>
-                    </ul>
+                    <h3><?= e(t('home.clear_h3')) ?></h3>
+                    <?= list_html(t_lines('home.clear_list')) ?>
                     <a class="btn btn--primary" href="<?= e(url_path('/raschistka-uchastkov/')) ?>">Подробнее о расчистке</a>
                 </div>
             </article>
             <article class="duo__card">
                 <div class="duo__img"><?= picture('tractor-portrait', 'Компактный трактор для фрезеровки и обработки почвы на участке', [400, 600, 800, 1200], '(max-width: 980px) 100vw, 560px', ['width' => 800, 'height' => 600]) ?></div>
                 <div class="duo__body">
-                    <h3>Фрезеровка участков</h3>
-                    <ul>
-                        <li>фрезеровка участка</li>
-                        <li>фрезерование почвы</li>
-                        <li>культивация</li>
-                        <li>рыхление земли</li>
-                        <li>механизированная обработка почвы</li>
-                        <li>измельчение дернины</li>
-                        <li>повторная фрезеровка</li>
-                        <li>обработка земли после расчистки</li>
-                        <li>подготовка под газон</li>
-                        <li>подготовка под огород и грядки</li>
-                        <li>подготовка под посадки</li>
-                        <li>подготовка территории к благоустройству</li>
-                    </ul>
+                    <h3><?= e(t('home.mill_h3')) ?></h3>
+                    <?= list_html(t_lines('home.mill_list')) ?>
                     <a class="btn btn--orange" href="<?= e(url_path('/frezerovka-uchastka/')) ?>">Подробнее о фрезеровке</a>
                 </div>
             </article>
@@ -120,7 +89,7 @@ ob_start();
 
 <section class="section section--alt" id="chto-mozhem">
     <div class="wrap">
-        <h2>Что можем сделать</h2>
+        <h2><?= e(t('home.works_h2')) ?></h2>
         <div class="works">
             <?php foreach ($works as $w): ?>
                 <article class="works__item">
@@ -134,8 +103,8 @@ ob_start();
 
 <section class="section" id="do-posle">
     <div class="wrap">
-        <h2>До и после</h2>
-        <p class="lead">На фото расчистки — реальный проход нашей техники: слева ещё заросли, справа уже измельчённая растительность. Для фрезеровки показываем, как выглядит дернина и разрыхлённая почва.</p>
+        <h2><?= e(t('home.ba_h2')) ?></h2>
+        <p class="lead"><?= e(t('home.ba_lead')) ?></p>
         <div class="ba">
             <article class="ba__case">
                 <p class="ba__tag">Расчистка</p>
@@ -171,9 +140,9 @@ ob_start();
     <div class="wrap">
         <div class="cards-2" style="align-items:center">
             <div>
-                <h2>Компактная техника для участков с ограниченным заездом</h2>
-                <p>Компактный трактор может работать там, где крупной технике сложно заехать и развернуться.</p>
-                <p>Используем компактный трактор Kubota NeoStar и профессиональное навесное оборудование.</p>
+                <h2><?= e(t('home.tech_h2')) ?></h2>
+                <p><?= e(t('home.tech_p1')) ?></p>
+                <p><?= e(t('home.tech_p2')) ?></p>
                 <h3>Навесное оборудование</h3>
                 <ul class="plain checks">
                     <li><strong>Peruzzo FOX</strong> — профессиональная мульчерная косилка для высокой травы, бурьяна, борщевика и мелкой растительности.</li>
@@ -199,11 +168,11 @@ ob_start();
 
 <section class="section" id="ceny">
     <div class="wrap wrap--text">
-        <h2>Стоимость работ</h2>
+        <h2><?= e(t('home.price_h2')) ?></h2>
         <div class="price-box">
-            <p class="hero__price">Минимальный заказ — <?= e(MIN_ORDER_TEXT) ?></p>
-            <p>Точная стоимость зависит от площади, состояния участка, высоты и плотности растительности, состояния грунта, количества проходов, наличия камней и крупных корней, возможности заезда и расстояния до объекта.</p>
-            <p>Не публикуем приманочные цены «от 200 ₽ за сотку»: по фото и адресу считаем реальный объём.</p>
+            <p class="hero__price">Минимальный заказ — <?= e(min_order_text()) ?></p>
+            <p><?= e(t('home.price_p1')) ?></p>
+            <p><?= e(t('home.price_p2')) ?></p>
             <a class="btn btn--primary js-cta-calculate" href="#lead-form">Пришлите фото + площадь + адрес — предварительно рассчитаем стоимость.</a>
         </div>
     </div>
@@ -211,7 +180,7 @@ ob_start();
 
 <section class="section section--alt" id="kak-rabotaem">
     <div class="wrap">
-        <h2>Как мы работаем</h2>
+        <h2><?= e(t('home.how_h2')) ?></h2>
         <div class="steps steps--5">
             <article class="step"><span class="num">1</span><p>Присылаете фото или видео участка.</p></article>
             <article class="step"><span class="num">2</span><p>Сообщаете площадь и адрес.</p></article>
@@ -228,8 +197,8 @@ ob_start();
 
 <section class="section" id="geo">
     <div class="wrap">
-        <h2>Работаем в Домодедово и ближайших населённых пунктах</h2>
-        <p class="lead">Базируемся рядом с Житнево. Быстро выезжаем по Домодедовскому округу и другим районам Московской области.</p>
+        <h2><?= e(t('home.geo_h2')) ?></h2>
+        <p class="lead"><?= e(t('home.geo_lead')) ?></p>
         <div class="chips">
             <?php foreach (local_chips() as $chip): ?>
                 <?php if ($chip['url'] !== ''): ?>
@@ -245,7 +214,7 @@ ob_start();
 
 <section class="section section--alt" id="faq">
     <div class="wrap wrap--text">
-        <h2>Вопросы</h2>
+        <h2><?= e(t('home.faq_h2')) ?></h2>
         <div class="faq">
             <?php foreach ($faq as $item): ?>
                 <details class="faq__item">

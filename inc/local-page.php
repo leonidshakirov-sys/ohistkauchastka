@@ -16,7 +16,7 @@ $faq = [
     ],
     [
         'q' => 'Какой минимальный заказ ' . $place['prep'] . '?',
-        'a' => 'От 15 000 ₽. Точная стоимость — по состоянию участка и расстоянию.',
+        'a' => 'Минимальный заказ ' . min_order_text() . '. Точная стоимость — по состоянию участка и расстоянию.',
     ],
 ];
 $page = [
@@ -40,7 +40,7 @@ ob_start();
         <?= breadcrumbs_html($crumbs) ?>
         <h1><?= e($place['h1']) ?></h1>
         <p class="lead"><?= e($place['lead']) ?></p>
-        <p class="hero__price">Минимальный заказ <?= e(MIN_ORDER_TEXT) ?></p>
+        <p class="hero__price">Минимальный заказ <?= e(min_order_text()) ?></p>
     </div>
 </section>
 <section class="section">
@@ -62,7 +62,7 @@ ob_start();
         </div>
         <div class="btn-row">
             <a class="btn btn--primary js-cta-calculate" href="#lead-form" data-service="Расчистка + фрезеровка">Получить расчёт</a>
-            <a class="btn btn--dark js-phone" href="<?= e(phone_href()) ?>"><?= e(PHONE_DISPLAY) ?></a>
+            <a class="btn btn--dark js-phone" href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a>
         </div>
         <h2>Соседние населённые пункты</h2>
         <div class="chips">
