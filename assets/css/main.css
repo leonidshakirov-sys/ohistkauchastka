@@ -312,6 +312,17 @@ a.card:hover { border-color: #d8ead0; color: inherit; transform: translateY(-2px
 
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .duo--mini { margin: 1.4rem 0; }
+.duo-photo {
+  margin: 0 0 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.duo-photo img {
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  object-fit: cover;
+}
 .duo__card {
   background: #fff; border-radius: 16px; overflow: hidden;
   box-shadow: var(--shadow); display: flex; flex-direction: column;
