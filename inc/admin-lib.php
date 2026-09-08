@@ -92,8 +92,25 @@ function admin_try_login(string $user, string $pass): bool
         session_regenerate_id(true);
         $_SESSION['admin_ok'] = 1;
         unset($_SESSION['admin_fail']);
+        admin_emit_session_cookie();
     }
     return $ok;
+}
+
+function admin_emit_session_cookie(): void
+{
+    $p = session_get_cookie_params();
+    $opts = [
+        'expires' => 0,
+        'path' => ($p['path'] ?? '') !== '' ? $p['path'] : '/',
+        'secure' => (bool) ($p['secure'] ?? false),
+        'httponly' => (bool) ($p['httponly'] ?? true),
+        'samesite' => ($p['samesite'] ?? '') !== '' ? $p['samesite'] : 'Lax',
+    ];
+    if (!empty($p['domain'])) {
+        $opts['domain'] = $p['domain'];
+    }
+    setcookie(session_name(), session_id(), $opts);
 }
 
 function admin_logout(): void
